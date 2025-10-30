@@ -24,6 +24,8 @@ urlpatterns = [
     path('tinymce/', include('tinymce.urls')),
     path('user/', include('user.urls', namespace='user')),
     path('articles/', include('Articles.urls', namespace='articles')),
+    path('api/', include('api.urls')),
+    path('api-auth/', include('rest_framework.urls')),
 ]
 
 # Serve media files in development
