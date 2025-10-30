@@ -1,0 +1,114 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop, 'phase/**' ]
+  pull_request:
+    branches: [ main, develop, 'phase/**' ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_DB: amira_test
+          POSTGRES_USER: amira
+          POSTGRES_PASSWORD: testpass
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+        cache: 'pip'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Run linting checks
+      run: |
+        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+        isort . --check-only
+    
+    - name: Run migrations
+      env:
+        DEBUG: False
+        DJANGO_SETTINGS_MODULE: Amira.settings.development
+        DATABASE_URL: postgresql://amira:testpass@localhost:5432/amira_test
+      run: |
+        python manage.py migrate
+    
+    - name: Run tests
+      env:
+        DEBUG: False
+        DJANGO_SETTINGS_MODULE: Amira.settings.development
+        DATABASE_URL: postgresql://amira:testpass@localhost:5432/amira_test
+      run: |
+        pytest --cov=. --cov-report=xml --cov-report=html
+    
+    - name: Upload coverage to Codecov
+      uses: codecov/codecov-action@v3
+      with:
+        files: ./coverage.xml
+        fail_ci_if_error: false
+
+  code-quality:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install black flake8 isort pylint
+    
+    - name: Run black formatter check
+      run: black --check .
+    
+    - name: Run isort check
+      run: isort . --check-only
+    
+    - name: Run flake8
+      run: flake8 . --max-line-length=120 --exclude=venv,migrations
+    
+    - name: Run pylint
+      run: |
+        pylint **/models.py **/views.py **/forms.py --disable=C0111,C0103,E1101 || true
+
+  security:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Run Bandit security check
+      run: |
+        pip install bandit
+        bandit -r . -f json -o bandit-report.json || true
+    
+    - name: Check for secrets
+      uses: trufflesecurity/trufflehog@main
+      with:
+        path: ./
+        base: ${{ github.event.repository.default_branch }}
+        head: HEAD

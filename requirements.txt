@@ -1,0 +1,59 @@
+# Django and core dependencies
+Django==5.2
+python-dotenv==1.0.0
+psycopg2-binary==2.9.9
+
+# REST Framework and API tools
+djangorestframework==3.14.0
+django-cors-headers==4.3.1
+djangorestframework-simplejwt==5.5.1
+
+# Database
+django-extensions==3.2.3
+
+# Rich text editor
+django-tinymce==3.6.1
+
+# File storage
+django-storages==1.14.2
+boto3==1.28.85
+
+# Caching
+django-redis==5.4.0
+redis==5.0.1
+
+# Email
+django-ses==4.4.0
+
+# Security and permissions
+django-guardian==2.4.0
+
+# Testing
+pytest==7.4.3
+pytest-django==4.7.0
+pytest-cov==4.1.0
+factory-boy==3.3.0
+faker==20.1.0
+
+# Code quality
+black==23.12.0
+flake8==6.1.0
+isort==5.13.2
+pylint==3.0.3
+django-debug-toolbar==4.2.0
+
+# Utilities
+Pillow==10.1.0
+celery==5.3.4
+gunicorn==21.2.0
+
+# Development tools
+django-stubs==4.2.7
+types-requests==2.31.0.10
+
+# Monitoring and logging
+sentry-sdk==1.38.0
+
+# Additional utilities
+requests==2.31.0
+pytz==2023.3
