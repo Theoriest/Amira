@@ -5,14 +5,13 @@ from tinymce.widgets import TinyMCE
 class ArticleForm(forms.ModelForm):
     class Meta:
         model = Article
-        fields = ['title', 'description', 'cover_image', 'content', 'categories', 'status', 'visibility']
+        fields = ['title', 'description', 'cover_image', 'content', 'categories', 'visibility']
         widgets = {
             'title': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Headline'}),
             'description': forms.Textarea(attrs={'rows': 3, 'class': 'form-control', 'placeholder': 'A one or two sentence standfirst that draws the reader in.'}),
             'cover_image': forms.FileInput(attrs={'class': 'form-control'}),
             'content': TinyMCE(attrs={'cols': 80, 'rows': 30}),
             'categories': forms.SelectMultiple(attrs={'class': 'form-control'}),
-            'status': forms.Select(attrs={'class': 'form-control'}),
             'visibility': forms.Select(attrs={'class': 'form-control'}),
         }
 

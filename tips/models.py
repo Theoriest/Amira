@@ -37,24 +37,23 @@ class Tip(models.Model):
     """A confidential tip or investigation lead from a reader or source."""
 
     CATEGORY_CHOICES = (
-        ("corruption", "Corruption & accountability"),
-        ("human_rights", "Human rights"),
-        ("politics", "Politics & governance"),
-        ("environment", "Environment & climate"),
-        ("business", "Business & finance"),
-        ("justice", "Justice & policing"),
-        ("community", "Community & local"),
+        ("solution", "A solution that's working"),
+        ("changemaker", "Someone doing good work"),
+        ("idea", "An idea worth spreading"),
+        ("community", "A community effort"),
+        ("event", "Something happening soon"),
+        ("challenge", "A challenge people are tackling"),
         ("other", "Something else"),
     )
 
     URGENCY_CHOICES = (
-        ("routine", "No rush"),
-        ("timely", "Timely — weeks matter"),
-        ("urgent", "Urgent — someone is at risk"),
+        ("routine", "Whenever — no rush"),
+        ("timely", "Fairly soon — weeks matter"),
+        ("event", "Time-sensitive — there's a date"),
     )
 
     CONTACT_CHOICES = (
-        ("none", "Do not contact me — stay anonymous"),
+        ("none", "No need — I'd rather stay anonymous"),
         ("email", "Email"),
         ("signal", "Signal"),
         ("proton", "Proton Mail"),
@@ -63,11 +62,11 @@ class Tip(models.Model):
 
     STATUS_CHOICES = (
         ("received", "Received"),
-        ("reviewing", "Under review"),
-        ("investigating", "Investigating"),
-        ("published", "Led to a story"),
-        ("archived", "Archived"),
-        ("closed", "Closed — couldn't pursue"),
+        ("reviewing", "Reading it now"),
+        ("investigating", "Looking into it"),
+        ("published", "Became a story"),
+        ("archived", "Saved for later"),
+        ("closed", "Not a fit this time"),
     )
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)

@@ -63,12 +63,31 @@ class ArticlesTests(TestCase):
     def test_journalist_can_publish(self):
         self.client.login(username="article_tester", password="articlepassword")
         resp = self.client.post(reverse("articles:write_article"), {
-            "title": "A new investigation", "description": "d",
-            "content": "Body of the new investigation",
-            "categories": [self.category.id], "status": "published", "visibility": "public",
+            "title": "A new solution story", "description": "d",
+            "content": "Body of the new story", "categories": [self.category.id],
+            "visibility": "public", "publish": "1",
         })
         self.assertEqual(resp.status_code, 302)
-        self.assertTrue(Article.objects.filter(title="A new investigation").exists())
+        story = Article.objects.get(title="A new solution story")
+        self.assertEqual(story.status, "published")
+
+    def test_journalist_can_save_draft(self):
+        self.client.login(username="article_tester", password="articlepassword")
+        self.client.post(reverse("articles:write_article"), {
+            "title": "An idea in progress", "description": "d",
+            "content": "Rough notes", "categories": [self.category.id],
+            "visibility": "public", "draft": "1",
+        })
+        story = Article.objects.get(title="An idea in progress")
+        self.assertEqual(story.status, "draft")
+
+    def test_studio_requires_creator(self):
+        self.client.login(username="reader1", password="readerpassword")
+        resp = self.client.get(reverse("articles:studio"))
+        self.assertEqual(resp.status_code, 302)
+        self.client.login(username="article_tester", password="articlepassword")
+        resp = self.client.get(reverse("articles:studio"))
+        self.assertEqual(resp.status_code, 200)
 
     def test_reader_cannot_publish(self):
         self.client.login(username="reader1", password="readerpassword")

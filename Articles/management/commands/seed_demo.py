@@ -16,54 +16,58 @@ User = get_user_model()
 
 STORIES = [
     {
-        "title": "The county's missing millions",
-        "cats": ["Investigations", "Politics"],
-        "desc": "Public records show a water project was paid for twice. Nobody can say where the second payment went.",
-        "body": """<p>For eighteen months, residents of the valley waited for taps that never ran. The money, on paper, had been spent — not once, but twice.</p>
-<p>Our review of more than 400 pages of procurement records, obtained through public-records requests and shared by a source inside the county office, points to a pattern that auditors missed.</p>
-<h2>What the documents show</h2>
-<p>Two invoices, issued eleven days apart, carry nearly identical line items. Both were approved. Both were paid.</p>
-<blockquote>"We were told the project was fully funded," one engineer said. "We just never saw the second tranche arrive on site."</blockquote>
-<p>The county declined to comment on specific payments but said it "takes the stewardship of public funds seriously."</p>""",
+        "title": "The teenager who turned a dumpsite into a garden that feeds a street",
+        "cats": ["Changemakers", "Community"],
+        "desc": "Everyone complained about the rubbish on the corner. One 17-year-old picked up a spade — and a hundred neighbours followed.",
+        "body": """<p>For years the empty lot on Mwangi Street was where the neighbourhood's problems piled up — literally. Then a teenager decided she'd had enough.</p>
+<p>She started alone, on a Saturday, with a borrowed wheelbarrow. By the third weekend, forty neighbours were showing up with gloves.</p>
+<h2>How it actually got done</h2>
+<p>The trick, she says, wasn't the digging. It was a shared WhatsApp group, a rota pinned to a tree, and refusing to wait for permission that was never going to come.</p>
+<blockquote>"People kept telling me someone should fix it. I just decided I was someone."</blockquote>
+<p>Today the plot grows spinach, kale and tomatoes that go home with whoever shows up to weed. Three other streets have asked her how to copy it.</p>""",
     },
     {
-        "title": "Why I keep reporting on the things no one wants printed",
+        "title": "Why I'm writing about what works — on purpose",
         "cats": ["Opinion"],
-        "desc": "An independent press isn't a luxury. It's the difference between a rumour and a reckoning.",
-        "body": """<p>People ask why I bother. The stories are hard, the pushback is real, and the pay is thin. Here is my answer.</p>
-<p>When institutions grow comfortable, they stop expecting to be asked questions. That comfort is exactly where harm hides.</p>
-<h2>The job is simple, even when it isn't easy</h2>
-<p>Find out what's true. Tell people plainly. Protect those who took a risk to help you. Repeat.</p>""",
+        "desc": "Naming problems is the easy part. The harder, more useful job is showing the way through.",
+        "body": """<p>People sometimes ask why Amira leans toward hope. It isn't because I look away from what's hard. It's because I've learned that despair is rarely the whole truth.</p>
+<p>For every broken thing, someone, somewhere, is quietly fixing a piece of it. Those people deserve the oxygen of attention as much as any scandal does.</p>
+<h2>Constructive isn't soft</h2>
+<p>Holding up a solution and checking whether it actually holds up is just as rigorous as any exposé — and far more useful to the person reading at their kitchen table.</p>""",
     },
     {
-        "title": "The river that runs three colours",
-        "cats": ["Environment", "Investigations"],
-        "desc": "Factories upstream deny dumping. The water downstream tells a different story.",
-        "body": """<p>By late afternoon the river turns the colour of weak tea. By evening, something closer to rust.</p>
-<p>We took samples over six weeks. An independent lab found heavy metals well above the legal threshold.</p>
-<h2>Following the discharge</h2>
-<p>The trail leads to a cluster of plants that share a single outflow — and a single, expired permit.</p>""",
+        "title": "The clinic that cut waiting times by two-thirds — with no new money",
+        "cats": ["Solutions", "Innovation"],
+        "desc": "A rural health centre was drowning. A nurse's whiteboard, not a grant, turned it around.",
+        "body": """<p>The waiting room used to fill before sunrise. Some patients waited nine hours. Many simply gave up and went home sick.</p>
+<p>What changed wasn't a new building or a donor cheque. It was a nurse who redrew how patients flowed through the day.</p>
+<h2>The fix, in three moves</h2>
+<p>Triage at the door, appointments staggered by text, and the sickest seen first regardless of when they arrived. Average waits fell from six hours to under two.</p>
+<blockquote>"We didn't need more. We needed to stop wasting what we had."</blockquote>
+<p>Two neighbouring districts are now trialling the same whiteboard system.</p>""",
     },
     {
-        "title": "What the new labour law really changes",
-        "cats": ["World", "Business"],
-        "desc": "Stripped of the jargon, here's who gains, who loses, and who hoped you wouldn't read the fine print.",
-        "body": """<p>The bill is 212 pages long. Most of what matters is in three of them.</p>
-<p>Here's the plain-language version, clause by clause, with the parts that changed between the draft and the vote.</p>""",
+        "title": "A town that beat its plastic problem by paying kids to collect it",
+        "cats": ["Environment", "Solutions"],
+        "desc": "A simple swap — bottles for school supplies — cleared the beaches and filled the classrooms.",
+        "body": """<p>The coastline used to disappear under plastic after every high tide. The council had tried fines, signs and shame. Nothing stuck.</p>
+<p>Then a teacher proposed something almost too simple: let children trade collected bottles for pencils, books and exam fees.</p>
+<h2>Why it worked</h2>
+<p>It turned a chore into an economy. Within a year the beach was clearing itself, and attendance at the local school climbed too.</p>""",
     },
     {
-        "title": "A week inside the shelter that refuses to turn anyone away",
-        "cats": ["Human Rights", "Culture"],
-        "desc": "They have twelve beds and a hundred reasons to be full. They make it work anyway.",
-        "body": """<p>The sign on the door says 'Open'. The volunteers mean it more literally than most.</p>
-<p>For a week, I watched a small team hold a safety net together with almost nothing — and learned why they won't stop.</p>""",
+        "title": "Meet the retirees teaching a whole village to read — one porch at a time",
+        "cats": ["Community", "Culture"],
+        "desc": "No funding, no classroom, no fuss. Just four grandparents, some old chairs, and endless patience.",
+        "body": """<p>Every evening, four porches on the same lane turn into classrooms. The teachers are in their seventies. The students range from eight to eighty.</p>
+<p>They started because one of them couldn't bear that her neighbour still signed forms with a thumbprint. Two years on, that neighbour reads the newspaper aloud to the group.</p>""",
     },
 ]
 
 TIPS = [
-    {"subject": "Procurement irregularities at the county office", "message": "I work in finance and I've seen invoices approved that shouldn't have been. Happy to share documents if you can keep me out of it.", "category": "corruption", "urgency": "timely", "contact_method": "signal", "contact_detail": "@valley_source", "status": "investigating", "status_note": "Thank you — this is now an active investigation. I won't publish anything that could point back to you."},
-    {"subject": "Something's wrong with the river", "message": "The water by the industrial park changes colour in the evenings. People are getting sick.", "category": "environment", "urgency": "urgent", "contact_method": "none", "contact_detail": "", "status": "published", "status_note": "Your tip led directly to a published story. Thank you for speaking up."},
-    {"subject": "Tip about local housing contracts", "message": "There may be a conflict of interest in how the new housing contracts were awarded.", "category": "corruption", "urgency": "routine", "contact_method": "none", "contact_detail": "", "status": "received", "status_note": ""},
+    {"subject": "A nurse who fixed our clinic's queues", "message": "Our local clinic used to have all-day waits. One of the nurses completely changed how it runs and now it's so much faster. People should know about her.", "category": "solution", "urgency": "routine", "contact_method": "signal", "contact_detail": "@hopeful_reader", "status": "investigating", "status_note": "Thank you — I'm reaching out to the clinic this week. This is exactly the kind of story I love to tell."},
+    {"subject": "Kids cleaning the beach for school supplies", "message": "A teacher near us set up a scheme where children swap plastic bottles for pencils and books. The beach is spotless now.", "category": "changemaker", "urgency": "routine", "contact_method": "none", "contact_detail": "", "status": "published", "status_note": "Your story became a published piece. Thank you for sending it my way."},
+    {"subject": "Grandparents running reading classes", "message": "Some older folks on my street teach reading in the evenings for free. It's quietly changing lives here.", "category": "community", "urgency": "routine", "contact_method": "none", "contact_detail": "", "status": "received", "status_note": ""},
 ]
 
 
@@ -79,7 +83,7 @@ class Command(BaseCommand):
                 "last_name": "Noor",
                 "user_role": "journalist",
                 "is_verified": True,
-                "bio": "Independent investigative journalist. I report on power and accountability — and I protect the people who help me do it.",
+                "bio": "Independent journalist writing about what works — the people solving hard problems, and how change actually happens.",
                 "location": "Nairobi",
             },
         )
@@ -103,9 +107,9 @@ class Command(BaseCommand):
             )
             if made:
                 for cat_name in data["cats"]:
-                    cat = Category.objects.filter(slug=slugify(cat_name)).first()
-                    if cat:
-                        article.categories.add(cat)
+                    cat, _ = Category.objects.get_or_create(
+                        slug=slugify(cat_name), defaults={"name": cat_name})
+                    article.categories.add(cat)
 
         for data in TIPS:
             Tip.objects.get_or_create(subject=data["subject"], defaults=data)

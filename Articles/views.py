@@ -29,15 +29,16 @@ def _published():
 #  Public pages
 # --------------------------------------------------------------------------- #
 def home(request):
-    """Landing page: a featured story, the latest reporting, and opinion."""
+    """Front page: a lead story, solutions, the latest reporting, and the Notebook."""
     published = _published().prefetch_related("categories").order_by("-created_at")
     featured = published.first()
-    opinion = published.filter(categories__slug=OPINION_SLUG).exclude(
-        pk=getattr(featured, "pk", None)
-    )[:3]
-    latest = published.exclude(pk=getattr(featured, "pk", None))[:6]
+    featured_pk = getattr(featured, "pk", None)
+    solutions = published.filter(categories__slug="solutions").exclude(pk=featured_pk)[:3]
+    opinion = published.filter(categories__slug=OPINION_SLUG).exclude(pk=featured_pk)[:4]
+    latest = published.exclude(pk=featured_pk)[:6]
     return render(request, "home.html", {
         "featured": featured,
+        "solutions": solutions,
         "latest": latest,
         "opinion": opinion,
         "categories": Category.objects.all()[:8],
@@ -120,23 +121,54 @@ def article_search(request):
 
 
 # --------------------------------------------------------------------------- #
-#  Composer (content creators only)
+#  Writing desk / studio (content creators only)
 # --------------------------------------------------------------------------- #
+@login_required
+def studio(request):
+    """The journalist's desk: write ideas, keep drafts, publish when ready."""
+    if not request.user.is_content_creator():
+        messages.error(request, "The writing desk is for journalists and editors.")
+        return redirect("articles:article_list")
+
+    mine = Article.objects.filter(author=request.user).prefetch_related("categories").order_by("-updated_at")
+    drafts = [a for a in mine if a.status == "draft"]
+    published = [a for a in mine if a.status == "published"]
+    return render(request, "articles/studio.html", {
+        "drafts": drafts,
+        "published": published,
+        "total": len(drafts) + len(published),
+    })
+
+
+def _save_from_form(request, form):
+    """Shared save: the submit button decides draft vs. publish."""
+    article = form.save(commit=False)
+    if not article.author_id:
+        article.author = request.user
+    if "publish" in request.POST:
+        article.status = "published"
+    elif "draft" in request.POST:
+        article.status = "draft"
+    article.save()
+    form.save_m2m()
+    return article
+
+
 @login_required
 def write_article(request):
     if not request.user.is_content_creator():
-        messages.error(request, "Only journalists and editors can publish stories.")
+        messages.error(request, "Only journalists and editors can write stories.")
         return redirect("articles:article_list")
 
     if request.method == "POST":
         form = ArticleForm(request.POST, request.FILES)
         if form.is_valid():
-            article = form.save(commit=False)
-            article.author = request.user
-            article.save()
-            form.save_m2m()
-            messages.success(request, "Your story has been saved.")
-            return redirect("articles:article_detail", slug=article.slug)
+            article = _save_from_form(request, form)
+            if article.status == "published":
+                messages.success(request, "Published. It's live for readers now.")
+                return redirect("articles:article_detail", slug=article.slug)
+            messages.success(request, "Draft saved to your writing desk.")
+            return redirect("articles:edit_article", slug=article.slug)
     else:
         form = ArticleForm()
     return render(request, "articles/write_article.html", {"form": form, "mode": "new"})
@@ -152,12 +184,29 @@ def edit_article(request, slug):
     if request.method == "POST":
         form = ArticleForm(request.POST, request.FILES, instance=article)
         if form.is_valid():
-            form.save()
-            messages.success(request, "Your story has been updated.")
-            return redirect("articles:article_detail", slug=article.slug)
+            article = _save_from_form(request, form)
+            if article.status == "published":
+                messages.success(request, "Updated and published.")
+                return redirect("articles:article_detail", slug=article.slug)
+            messages.success(request, "Draft saved.")
+            return redirect("articles:edit_article", slug=article.slug)
     else:
         form = ArticleForm(instance=article)
     return render(request, "articles/write_article.html", {"form": form, "mode": "edit", "article": article})
+
+
+@login_required
+@require_POST
+def toggle_publish(request, slug):
+    """Flip a story between draft and published from the writing desk."""
+    article = get_object_or_404(Article, slug=slug)
+    if article.author != request.user and not request.user.is_admin_user():
+        messages.error(request, "You can only change your own stories.")
+        return redirect("articles:studio")
+    article.status = "draft" if article.status == "published" else "published"
+    article.save(update_fields=["status", "updated_at"])
+    messages.success(request, "Published." if article.status == "published" else "Moved back to drafts.")
+    return redirect("articles:studio")
 
 
 @login_required

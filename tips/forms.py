@@ -10,7 +10,7 @@ class TipForm(forms.ModelForm):
 
     confirm = forms.BooleanField(
         required=True,
-        label="I understand this is a confidential channel and the information I provide is true to the best of my knowledge.",
+        label="What I'm sharing is true to the best of my knowledge, and I'm happy for Amira to look into it.",
     )
 
     class Meta:
@@ -21,13 +21,13 @@ class TipForm(forms.ModelForm):
         ]
         widgets = {
             "subject": forms.TextInput(attrs={
-                "placeholder": "e.g. Public funds missing from the county water project",
+                "placeholder": "e.g. The teenager who turned a dump site into a community garden",
                 "class": "form-control",
             }),
             "message": forms.Textarea(attrs={
                 "rows": 8, "class": "form-control", "data-counter": "#msgCount",
-                "placeholder": "Tell the story in your own words. What happened? Who is involved? "
-                               "How do you know? Avoid details that could identify you unless you want to share them.",
+                "placeholder": "Tell it in your own words. Who's involved, what they're doing, and why it matters. "
+                               "Share only the details you're comfortable with.",
             }),
             "category": forms.Select(attrs={"class": "form-control"}),
             "urgency": forms.Select(attrs={"class": "form-control"}),

@@ -8,17 +8,24 @@
 
 Everything about Amira flows from one idea:
 
-> **The writing is the product, and the source is sacred.**
-> A credible, warm reading experience that earns trust — paired with a confidential
-> channel that lets ordinary people hand a journalist the truth without risking themselves.
+> **Journalism that builds people up — and the reader is part of the newsroom.**
+> Constructive, solutions-focused reporting (the people fixing what's broken, the ideas
+> that work) in a credible, warm reading experience — paired with an open, low-friction
+> way for readers to bring the journalist the next story, in confidence if they wish.
 
-Amira is one independent journalist's platform. Two audiences meet here:
+Amira is one independent journalist's journal. It is *investigative in spirit but
+constructive in aim*: it still digs, verifies, and holds things up to the light — but it
+points the lens at what's working and who's making it work, rather than only at what's broken.
 
-- **Readers**, who want honest investigative reporting and clear-eyed opinion — and a reason to trust it.
-- **Sources**, who know something the public deserves to know and need a safe way to say it.
+Three people meet here:
 
-The product succeeds when a reader finishes a story thinking *"I trust this,"* and a source
-reaches the contact page thinking *"I can do this safely."*
+- **Readers**, who want honest, hopeful reporting — the good that's getting done, checked and told well.
+- **Story-bringers**, who noticed something worth telling and need an easy, private way to share it.
+- **Amira herself**, who needs a calm place to draft ideas, keep them as drafts, and publish when ready.
+
+The product succeeds when a reader finishes a story thinking *"I didn't know that was possible,"*
+a story-bringer thinks *"that was easy, and I'm in control,"* and the journalist thinks
+*"this is where I write."*
 
 ---
 
@@ -59,17 +66,34 @@ Full light/dark theming, responsive to phone width, and progressive-enhancement 
 works with JavaScript off).
 
 ### B. The reading experience (audience-facing)
-- **Landing page** — hero, featured story, latest grid, an opinion strip, a confidential-channel banner, newsletter.
-- **Story feed** with category filters, search and pagination.
-- **Article view** — centered measure, drop cap, byline, reading time, a reading-progress bar, related stories, and threaded comments.
-- **About / ethics** page stating the editorial standards and data handling.
+- **Front page** — a broadsheet-style masthead with a dateline, an asymmetric lead story
+  beside a sidebar of headlines, a Solutions section, Latest reporting, a flat "share a
+  story" call-out, the Notebook (opinion), and a newsletter.
+- **Story feed** with section filters (Solutions, Changemakers, Innovation, Community…), search and pagination.
+- **Article view** — editorial measure, drop cap, byline, reading time, reading-progress bar, related stories, comments.
+- **About / ethics** page stating the constructive mission and data handling.
 - Auth: register, sign in, profile, public profile, role selection, change password.
 - Custom **404 / 500** pages.
 
-### C. The confidential tips channel — *the core principle, realized* (`tips/` app)
-This is the feature that makes Amira *Amira*.
+### B2. The Writing Desk (the journalist's editor)
+A calm place for Amira to work: a dashboard that counts her drafts and published pieces,
+lists **drafts & ideas** separately from **published**, and lets her *Save draft* or
+*Publish* from the composer and flip any piece between draft and live in one click. Drafts
+stay private on her desk until she publishes.
 
-- **No account required.** A source should never have to register to reach a journalist.
+### Craft: built not to look AI-generated
+The visual language is deliberately hand-set rather than templated: a printed-journal
+masthead and dateline, an asymmetric front-page grid, heavy section rules, a characterful
+display face (**Fraunces**), flat print-style call-outs (borders, not glowing gradients),
+subtle paper grain, and a warm clay/pine/ink palette — not the centered-hero,
+three-icon-card, purple-gradient look that signals a generated page.
+
+### C. "Share a story" — the reader-sourced channel (`tips/` app)
+Reframed from an exposé tip line into a warm invitation to **nominate a changemaker,
+flag a solution, or share an idea** — while keeping every privacy guarantee for the
+times a story is sensitive.
+
+- **No account required.** A reader should never have to register to bring a story.
 - **Privacy by design:** the model deliberately stores **no IP address, no user-agent, no device fingerprint**. (See `tips/models.py` — the omission is the feature.)
 - **Anonymous by default.** Contact details are optional; "Do not contact me" is the default choice.
 - **A one-time reference code** (`AMR-XXXX-XXXX`, from `secrets`, no ambiguous characters) lets a source **track their tip's status without an account** — and we deliberately keep no way to recover it for them.

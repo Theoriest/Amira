@@ -1,11 +1,12 @@
-# AMIRA — Independent Journalism Platform
+# AMIRA — Journalism that builds
 
-**Amira** is a Django platform for an independent investigative journalist: a credible,
-warm reading experience for the public, paired with a **confidential tips channel** that
-lets sources reach the journalist safely — anonymously, with no account, and with no IP
-or device logging.
+**Amira** is a Django platform for an independent journalist doing *constructive,
+solutions-focused* reporting — the people fixing what's broken, the ideas that work, and
+how change actually happens. It pairs a warm, editorial reading experience with a
+low-friction **"share a story"** channel (anonymous, no account, no IP logging) and a
+**Writing Desk** where the journalist drafts ideas and publishes when ready.
 
-> **Design principle:** *The writing is the product, and the source is sacred.*
+> **Design principle:** *Journalism that builds people up — and the reader is part of the newsroom.*
 
 📄 **Read [`PRODUCT_BRIEF.md`](PRODUCT_BRIEF.md)** for the full review, the design rationale,
 the security posture, and the roadmap.
@@ -13,16 +14,23 @@ the security posture, and the roadmap.
 ## 📋 What's included
 
 **Reading experience (public)**
-- Editorial landing page, story feed with search + category filters, and a beautiful
-  article reading view (drop cap, reading time, progress bar, related stories, comments).
+- A broadsheet-style **front page** (masthead + dateline, asymmetric lead + sidebar),
+  section feed (Solutions, Changemakers, Innovation, Community…) with search + filters,
+  and an editorial article view (drop cap, reading time, progress bar, related, comments).
 - About / editorial-ethics page. Full light & dark theming, responsive to phone width.
+- Hand-set editorial design (Fraunces display face, print-style rules, paper grain) —
+  deliberately *not* a generic generated look.
 
-**Confidential tips channel** (`tips/` app) — *the core feature*
-- Public submission, **no account required**, **anonymous by default**.
+**Writing Desk** (the journalist's editor)
+- A dashboard of drafts vs. published, a composer with **Save draft / Publish**, and
+  one-click publish/unpublish. Drafts stay private until published.
+
+**"Share a story" channel** (`tips/` app)
+- Public submission, **no account required**, **anonymous by default** — framed as
+  nominating a changemaker or flagging a solution, with full privacy for sensitive stories.
 - **Privacy by design:** no IP address, user-agent, or device fingerprint is ever stored.
-- A one-time reference code lets sources **track their tip** without an account.
-- Up-front safety guidance (Tor, Signal/Proton, metadata), validated attachments, and a
-  newsroom inbox with a source-safe status workflow.
+- A one-time reference code lets readers **track what happens** without an account.
+- Validated attachments and a submissions desk with a reader-safe status workflow.
 
 **Accounts & API**
 - Role-based users (reader / journalist / author / editor / admin), profiles, auth.

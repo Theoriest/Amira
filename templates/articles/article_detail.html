@@ -8,7 +8,7 @@
 <article class="article">
   <div class="wrap">
     <div class="article-head">
-      <div class="row center" style="justify-content:center; gap:.5rem;">
+      <div class="cats">
         {% for c in article.categories.all %}
           <a href="{% url 'articles:category_articles' category_slug=c.slug %}" class="cat">{{ c.name }}</a>
         {% endfor %}
@@ -19,14 +19,14 @@
         <span class="avatar">
           {% if article.author.avatar %}<img src="{{ article.author.avatar.url }}" alt="">{% else %}{{ article.author.get_full_name|default:article.author.username|first|upper }}{% endif %}
         </span>
-        <div style="text-align:left;">
+        <div>
           <div style="color:var(--ink); font-weight:600;">{{ article.author.get_full_name|default:article.author.username }}</div>
           <div>{{ article.created_at|date:"F j, Y" }} · {{ article.reading_time }} min read</div>
         </div>
+        {% if user == article.author or user.is_admin_user %}
+          <a href="{% url 'articles:edit_article' slug=article.slug %}" class="btn btn-ghost" style="margin-left:auto;">Edit</a>
+        {% endif %}
       </div>
-      {% if user == article.author or user.is_admin_user %}
-        <a href="{% url 'articles:edit_article' slug=article.slug %}" class="btn btn-ghost mt-2">Edit story</a>
-      {% endif %}
     </div>
 
     {% if article.cover_image %}
@@ -38,9 +38,9 @@
     </div>
 
     <div class="article-aside">
-      <strong>Was this story made possible by a tip?</strong>
-      <p class="muted small mt-1">So many are. If you know something the public deserves to know, you can reach me confidentially — anonymously if you prefer.</p>
-      <a href="{% url 'tips:submit_tip' %}" class="btn btn-ink mt-2">Share a tip securely</a>
+      <strong>Know a story like this?</strong>
+      <p class="muted small mt-1">So many of these start with a reader. If you know someone doing good, quiet work, point me to them — in confidence, anonymously if you prefer.</p>
+      <a href="{% url 'tips:submit_tip' %}" class="btn btn-accent mt-2">Share a story</a>
     </div>
   </div>
 

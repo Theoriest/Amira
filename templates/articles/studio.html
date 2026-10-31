@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Writing desk — Amira{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="wrap" style="max-width:900px;">
+    <div class="studio-head">
+      <div>
+        <span class="kicker">Your desk</span>
+        <h1 class="mt-1">Writing desk</h1>
+      </div>
+      <a href="{% url 'articles:write_article' %}" class="btn btn-accent btn-lg">+ New story</a>
+    </div>
+
+    <div class="studio-stats">
+      <div class="studio-stat"><b>{{ total }}</b><span>Total</span></div>
+      <div class="studio-stat"><b>{{ published|length }}</b><span>Published</span></div>
+      <div class="studio-stat"><b>{{ drafts|length }}</b><span>Drafts</span></div>
+    </div>
+
+    <!-- Drafts first — these are ideas in progress -->
+    <h2 style="font-size:1.1rem; font-family:var(--sans); text-transform:uppercase; letter-spacing:.04em;" class="mt-4 mb-2">Drafts &amp; ideas</h2>
+    {% if drafts %}
+      <div class="studio-list">
+        {% for a in drafts %}
+        <div class="studio-row">
+          <span class="badge badge-gold">Draft</span>
+          <div class="t">
+            <h3><a href="{% url 'articles:edit_article' slug=a.slug %}">{{ a.title }}</a></h3>
+            <div class="m">Edited {{ a.updated_at|date:"M j, Y" }} · {{ a.reading_time }} min</div>
+          </div>
+          <a href="{% url 'articles:edit_article' slug=a.slug %}" class="btn btn-ghost">Keep writing</a>
+          <form method="post" action="{% url 'articles:toggle_publish' slug=a.slug %}" style="margin:0;">
+            {% csrf_token %}
+            <button class="btn btn-accent" type="submit">Publish</button>
+          </form>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">No drafts. Every good story starts with a rough first line — <a href="{% url 'articles:write_article' %}" class="link-accent">write one</a>.</p>
+    {% endif %}
+
+    <!-- Published -->
+    <h2 style="font-size:1.1rem; font-family:var(--sans); text-transform:uppercase; letter-spacing:.04em;" class="mt-4 mb-2">Published</h2>
+    {% if published %}
+      <div class="studio-list">
+        {% for a in published %}
+        <div class="studio-row">
+          <span class="badge badge-green">Live</span>
+          <div class="t">
+            <h3><a href="{% url 'articles:article_detail' slug=a.slug %}">{{ a.title }}</a></h3>
+            <div class="m">Published {{ a.created_at|date:"M j, Y" }} · {{ a.reading_time }} min</div>
+          </div>
+          <a href="{% url 'articles:edit_article' slug=a.slug %}" class="btn btn-ghost">Edit</a>
+          <form method="post" action="{% url 'articles:toggle_publish' slug=a.slug %}" style="margin:0;">
+            {% csrf_token %}
+            <button class="btn btn-ghost" type="submit">Unpublish</button>
+          </form>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">Nothing published yet.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

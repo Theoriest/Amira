@@ -5,9 +5,9 @@
 <section class="section">
   <div class="wrap" style="max-width:560px;">
     <header class="center mb-3">
-      <span class="kicker">Confidential</span>
-      <h1 class="mt-1">Track your tip</h1>
-      <p class="muted mt-1">Enter the reference code you were given when you submitted.</p>
+      <span class="kicker">Follow up</span>
+      <h1 class="mt-1">Track your story</h1>
+      <p class="muted mt-1">Enter the reference code you were given when you shared it.</p>
     </header>
 
     <form method="post" class="auth-card">
@@ -29,15 +29,15 @@
           <hr class="rule" style="margin-block:1rem;">
           <p>{{ tip.status_note|linebreaksbr }}</p>
         {% else %}
-          <p class="muted mt-2">No update yet. I review tips carefully — thank you for your patience.</p>
+          <p class="muted mt-2">No update yet. I read everything readers send — thank you for your patience.</p>
         {% endif %}
         {% if tip.related_article and tip.related_article.status == 'published' %}
-          <a href="{% url 'articles:article_detail' slug=tip.related_article.slug %}" class="btn btn-ink mt-2">Read the story this helped →</a>
+          <a href="{% url 'articles:article_detail' slug=tip.related_article.slug %}" class="btn btn-accent mt-2">Read the story this became →</a>
         {% endif %}
       </div>
     {% elif not_found %}
       <div class="panel mt-3 center">
-        <p class="muted">No tip matches that code. Check the spelling — codes look like <strong>AMR-XXXX-XXXX</strong>.</p>
+        <p class="muted">No submission matches that code. Check the spelling — codes look like <strong>AMR-XXXX-XXXX</strong>.</p>
       </div>
     {% endif %}
   </div>

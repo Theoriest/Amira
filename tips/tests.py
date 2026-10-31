@@ -32,7 +32,7 @@ class TipSubmissionTests(TestCase):
         resp = self.client.post(reverse("tips:submit_tip"), {
             "subject": "Public funds missing",
             "message": "Here is what I saw and how I know it, in enough detail to act on.",
-            "category": "corruption", "urgency": "timely",
+            "category": "solution", "urgency": "timely",
             "contact_method": "none", "contact_detail": "", "confirm": "on",
         }, follow=True)
         self.assertEqual(resp.status_code, 200)
@@ -60,7 +60,7 @@ class TipSubmissionTests(TestCase):
 
     def test_tracking_unknown_code(self):
         resp = self.client.post(reverse("tips:check_status"), {"reference_code": "AMR-XXXX-XXXX"})
-        self.assertContains(resp, "No tip matches that code")
+        self.assertContains(resp, "No submission matches that code")
 
 
 class TipInboxAccessTests(TestCase):
@@ -78,10 +78,10 @@ class TipInboxAccessTests(TestCase):
     def test_reader_cannot_access_inbox(self):
         self.client.login(username="r", password="p")
         resp = self.client.get(reverse("tips:tip_inbox"), follow=True)
-        self.assertNotContains(resp, "Tips inbox")
+        self.assertNotContains(resp, "Story submissions")
 
     def test_journalist_can_access_inbox(self):
         self.client.login(username="j", password="p")
         resp = self.client.get(reverse("tips:tip_inbox"))
         self.assertEqual(resp.status_code, 200)
-        self.assertContains(resp, "Tips inbox")
+        self.assertContains(resp, "Story submissions")
