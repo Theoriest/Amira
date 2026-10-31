@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Choose your role — Amira{% endblock %}
+
+{% block content %}
+<section class="wrap">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="center mb-3">
+        <span class="kicker">Welcome</span>
+        <h1 class="mt-1" style="font-size:1.8rem;">What brings you to Amira?</h1>
+      </div>
+      <form method="post">
+        {% csrf_token %}
+        <div class="field">
+          {% for radio in form.user_role %}
+            <label class="check" style="padding:.7rem; border:1px solid var(--border-str); border-radius:var(--radius); margin-bottom:.5rem;">
+              {{ radio.tag }} <span>{{ radio.choice_label }}</span>
+            </label>
+          {% endfor %}
+          {{ form.user_role.errors }}
+        </div>
+        <div class="field">
+          <label for="{{ form.bio.id_for_label }}">{{ form.bio.label }}</label>
+          {{ form.bio }}
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg">Continue</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

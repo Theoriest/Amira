@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Your profile — Amira{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="wrap" style="max-width:860px;">
+    <div class="row between mb-3">
+      <div class="row">
+        <span class="byline avatar" style="width:64px;height:64px;font-size:1.6rem;">
+          {% if user.avatar %}<img src="{{ user.avatar.url }}" alt="">{% else %}{{ user.get_full_name|default:user.username|first|upper }}{% endif %}
+        </span>
+        <div>
+          <h1 style="font-size:1.6rem;">{{ user.get_full_name|default:user.username }}</h1>
+          <span class="badge badge-accent">{{ user.get_user_role_display }}</span>
+          {% if user.is_verified %}<span class="badge badge-ok">Verified</span>{% endif %}
+        </div>
+      </div>
+      <div class="row" style="gap:.5rem;">
+        {% if user.is_content_creator %}<a href="{% url 'tips:tip_inbox' %}" class="btn btn-ghost">Tips inbox</a>{% endif %}
+        <a href="{% url 'user:change_password' %}" class="btn btn-ghost">Password</a>
+        <a href="{% url 'user:logout' %}" class="btn btn-ghost">Sign out</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:1.3rem;" class="mb-2">Edit profile</h2>
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}<div class="hint">{{ field.help_text|safe }}</div>{% endif %}
+            {{ field.errors }}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Save changes</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

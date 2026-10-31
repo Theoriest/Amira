@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ article.title }} — Amira{% endblock %}
+{% block meta_description %}{{ article.description|default:article.content|striptags|truncatewords:30 }}{% endblock %}
+
+{% block content %}
+<article class="article">
+  <div class="wrap">
+    <div class="article-head">
+      <div class="row center" style="justify-content:center; gap:.5rem;">
+        {% for c in article.categories.all %}
+          <a href="{% url 'articles:category_articles' category_slug=c.slug %}" class="cat">{{ c.name }}</a>
+        {% endfor %}
+      </div>
+      <h1>{{ article.title }}</h1>
+      {% if article.description %}<p class="lead">{{ article.description }}</p>{% endif %}
+      <div class="byline">
+        <span class="avatar">
+          {% if article.author.avatar %}<img src="{{ article.author.avatar.url }}" alt="">{% else %}{{ article.author.get_full_name|default:article.author.username|first|upper }}{% endif %}
+        </span>
+        <div style="text-align:left;">
+          <div style="color:var(--ink); font-weight:600;">{{ article.author.get_full_name|default:article.author.username }}</div>
+          <div>{{ article.created_at|date:"F j, Y" }} · {{ article.reading_time }} min read</div>
+        </div>
+      </div>
+      {% if user == article.author or user.is_admin_user %}
+        <a href="{% url 'articles:edit_article' slug=article.slug %}" class="btn btn-ghost mt-2">Edit story</a>
+      {% endif %}
+    </div>
+
+    {% if article.cover_image %}
+      <figure class="article-hero-img"><img src="{{ article.cover_image.url }}" alt="{{ article.title }}" style="width:100%;height:100%;object-fit:cover;"></figure>
+    {% endif %}
+
+    <div class="article-body">
+      {{ article.content|safe }}
+    </div>
+
+    <div class="article-aside">
+      <strong>Was this story made possible by a tip?</strong>
+      <p class="muted small mt-1">So many are. If you know something the public deserves to know, you can reach me confidentially — anonymously if you prefer.</p>
+      <a href="{% url 'tips:submit_tip' %}" class="btn btn-ink mt-2">Share a tip securely</a>
+    </div>
+  </div>
+
+  <!-- Comments -->
+  <div class="wrap" style="max-width:var(--measure);">
+    <hr class="rule">
+    <h2 style="font-size:1.4rem;">Conversation <span class="muted" style="font-size:1rem;">({{ comments.count }})</span></h2>
+
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'articles:article_detail' slug=article.slug %}" class="mt-2">
+        {% csrf_token %}
+        <div class="field">
+          <textarea name="content" rows="3" placeholder="Add a thoughtful comment…" required></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Post comment</button>
+      </form>
+    {% else %}
+      <p class="muted mt-2"><a href="{% url 'user:login' %}?next={{ request.path }}" style="color:var(--accent);text-decoration:underline;">Sign in</a> to join the conversation.</p>
+    {% endif %}
+
+    <div class="mt-3">
+      {% for comment in comments %}
+        <div class="comment">
+          <span class="avatar">{{ comment.user.get_full_name|default:comment.user.username|first|upper }}</span>
+          <div>
+            <div class="row" style="gap:.5rem;"><span class="who">{{ comment.user.get_full_name|default:comment.user.username }}</span><span class="when">{{ comment.created_at|date:"M j, Y" }}</span></div>
+            <p class="mt-1">{{ comment.content|linebreaksbr }}</p>
+          </div>
+        </div>
+      {% empty %}
+        <p class="muted">Be the first to comment.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Related -->
+  {% if related %}
+  <section class="section wrap">
+    <div class="sec-head"><h2>Related</h2></div>
+    <div class="grid grid-3">
+      {% for article in related %}{% include "articles/_card.html" with article=article %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</article>
+{% endblock %}

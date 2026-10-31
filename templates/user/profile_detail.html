@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ profile_user.get_full_name|default:profile_user.username }} — Amira{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="wrap" style="max-width:720px;">
+    <div class="center">
+      <span class="byline avatar" style="width:88px;height:88px;font-size:2rem;margin-inline:auto;">
+        {% if profile_user.avatar %}<img src="{{ profile_user.avatar.url }}" alt="">{% else %}{{ profile_user.get_full_name|default:profile_user.username|first|upper }}{% endif %}
+      </span>
+      <h1 class="mt-2">{{ profile_user.get_full_name|default:profile_user.username }}</h1>
+      <div class="row center mt-1" style="justify-content:center;gap:.5rem;">
+        <span class="badge badge-accent">{{ profile_user.get_user_role_display }}</span>
+        {% if profile_user.location %}<span class="muted small">{{ profile_user.location }}</span>{% endif %}
+      </div>
+      {% if profile_user.bio %}<p class="lead mt-2">{{ profile_user.bio }}</p>{% endif %}
+      <div class="row center mt-2" style="justify-content:center;gap:1rem;">
+        {% if profile_user.website %}<a href="{{ profile_user.website }}" class="tag" rel="noopener">Website</a>{% endif %}
+        {% if profile_user.twitter %}<span class="tag">{{ profile_user.twitter }}</span>{% endif %}
+        {% if profile_user.linkedin %}<a href="{{ profile_user.linkedin }}" class="tag" rel="noopener">LinkedIn</a>{% endif %}
+      </div>
+      {% if is_own_profile %}<a href="{% url 'user:profile' %}" class="btn btn-ghost mt-3">Edit your profile</a>{% endif %}
+    </div>
+
+    {% if profile_user.articles.exists %}
+    <hr class="rule">
+    <div class="sec-head"><h2>Stories by {{ profile_user.get_full_name|default:profile_user.username }}</h2></div>
+    <div class="grid grid-2">
+      {% for article in profile_user.articles.all %}{% if article.status == 'published' %}{% include "articles/_card.html" with article=article %}{% endif %}{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

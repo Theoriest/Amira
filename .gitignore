@@ -47,7 +47,8 @@ db.sqlite3
 db.sqlite3-journal
 /media
 /staticfiles
-/static
+# Note: /static holds the source design system (CSS/JS) and IS tracked.
+# Only the collected output (/staticfiles) and uploaded media are ignored.
 *.log
 logs/
 

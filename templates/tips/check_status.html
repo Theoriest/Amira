@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Track your tip — Amira{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="wrap" style="max-width:560px;">
+    <header class="center mb-3">
+      <span class="kicker">Confidential</span>
+      <h1 class="mt-1">Track your tip</h1>
+      <p class="muted mt-1">Enter the reference code you were given when you submitted.</p>
+    </header>
+
+    <form method="post" class="auth-card">
+      {% csrf_token %}
+      <div class="field">
+        <label for="{{ form.reference_code.id_for_label }}">{{ form.reference_code.label }}</label>
+        {{ form.reference_code }}
+        {{ form.reference_code.errors }}
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Check status</button>
+    </form>
+
+    {% if tip %}
+      <div class="panel mt-3">
+        <span class="badge badge-accent">{{ tip.public_status_label }}</span>
+        <h2 style="font-size:1.2rem;" class="mt-2">{{ tip.subject }}</h2>
+        <p class="muted small mt-1">Submitted {{ tip.created_at|date:"F j, Y" }}</p>
+        {% if tip.status_note %}
+          <hr class="rule" style="margin-block:1rem;">
+          <p>{{ tip.status_note|linebreaksbr }}</p>
+        {% else %}
+          <p class="muted mt-2">No update yet. I review tips carefully — thank you for your patience.</p>
+        {% endif %}
+        {% if tip.related_article and tip.related_article.status == 'published' %}
+          <a href="{% url 'articles:article_detail' slug=tip.related_article.slug %}" class="btn btn-ink mt-2">Read the story this helped →</a>
+        {% endif %}
+      </div>
+    {% elif not_found %}
+      <div class="panel mt-3 center">
+        <p class="muted">No tip matches that code. Check the spelling — codes look like <strong>AMR-XXXX-XXXX</strong>.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

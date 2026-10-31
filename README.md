@@ -1,8 +1,47 @@
-# AMIRA - Investigative Journalism Platform
+# AMIRA — Independent Journalism Platform
 
-Welcome to **Amira**, a Django-based platform for investigative journalism, book writing, and reader engagement. This is **Phase 1: Foundation & Core Setup**.
+**Amira** is a Django platform for an independent investigative journalist: a credible,
+warm reading experience for the public, paired with a **confidential tips channel** that
+lets sources reach the journalist safely — anonymously, with no account, and with no IP
+or device logging.
 
-## 📋 Project Overview
+> **Design principle:** *The writing is the product, and the source is sacred.*
+
+📄 **Read [`PRODUCT_BRIEF.md`](PRODUCT_BRIEF.md)** for the full review, the design rationale,
+the security posture, and the roadmap.
+
+## 📋 What's included
+
+**Reading experience (public)**
+- Editorial landing page, story feed with search + category filters, and a beautiful
+  article reading view (drop cap, reading time, progress bar, related stories, comments).
+- About / editorial-ethics page. Full light & dark theming, responsive to phone width.
+
+**Confidential tips channel** (`tips/` app) — *the core feature*
+- Public submission, **no account required**, **anonymous by default**.
+- **Privacy by design:** no IP address, user-agent, or device fingerprint is ever stored.
+- A one-time reference code lets sources **track their tip** without an account.
+- Up-front safety guidance (Tor, Signal/Proton, metadata), validated attachments, and a
+  newsroom inbox with a source-safe status workflow.
+
+**Accounts & API**
+- Role-based users (reader / journalist / author / editor / admin), profiles, auth.
+- DRF REST API with JWT (rotation + blacklist), throttling, filtering, pagination.
+
+**See it in 30 seconds**
+```bash
+cp .env.example .env
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_demo       # demo journalist + stories + tips
+python manage.py runserver       # open http://localhost:8000/
+```
+
+**Tests:** `python manage.py test` and `pytest api/` — 65 passing.
+
+---
+
+## 📋 Original project overview
 
 Amira is a comprehensive platform that enables:
 - **Investigative Journalists** to publish articles and receive investigation leads

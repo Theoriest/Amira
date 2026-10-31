@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Sign in — Amira{% endblock %}
+
+{% block content %}
+<section class="wrap">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="center mb-3">
+        <span class="kicker">Welcome back</span>
+        <h1 class="mt-1" style="font-size:1.8rem;">Sign in to Amira</h1>
+      </div>
+      <form method="post" action="{% url 'user:login' %}{% if request.GET.next %}?next={{ request.GET.next }}{% endif %}">
+        {% csrf_token %}
+        <div class="field">
+          <label for="id_username">Username</label>
+          <input type="text" name="username" id="id_username" autocomplete="username" required autofocus>
+        </div>
+        <div class="field">
+          <label for="id_password">Password</label>
+          <input type="password" name="password" id="id_password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg">Sign in</button>
+      </form>
+      <p class="muted small center mt-3">New here? <a href="{% url 'user:register' %}" style="color:var(--accent);text-decoration:underline;">Create an account</a></p>
+    </div>
+    <p class="muted small center mt-2">You never need an account to <a href="{% url 'tips:submit_tip' %}" style="color:var(--accent);">send a tip</a>.</p>
+  </div>
+</section>
+{% endblock %}

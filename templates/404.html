@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Page not found — Amira{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap center empty" style="max-width:520px;">
+  <div class="serif" style="font-size:5rem;color:var(--accent);line-height:1;">404</div>
+  <h1 class="mt-2">This page has gone dark.</h1>
+  <p class="muted mt-1">The story you're looking for may have moved or never existed.</p>
+  <a href="{% url 'articles:home' %}" class="btn btn-primary mt-3">Back to the front page</a>
+</div></section>
+{% endblock %}

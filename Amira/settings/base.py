@@ -34,14 +34,16 @@ INSTALLED_APPS = [
     'tinymce',
     'rest_framework',
     'rest_framework_simplejwt',
+    'rest_framework_simplejwt.token_blacklist',
     'django_filters',
     'corsheaders',
     'django_extensions',
-    
+
     # Local apps
     'user.apps.UserConfig',
     'Articles.apps.ArticlesConfig',
     'api.apps.ApiConfig',
+    'tips.apps.TipsConfig',
 ]
 
 MIDDLEWARE = [

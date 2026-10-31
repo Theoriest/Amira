@@ -1,0 +1,20 @@
+{% load static %}
+<article class="card">
+  <a href="{% url 'articles:article_detail' slug=article.slug %}" class="card-media">
+    {% if article.cover_image %}
+      <img src="{{ article.cover_image.url }}" alt="{{ article.title }}" loading="lazy">
+    {% else %}
+      <div class="ph"></div>
+    {% endif %}
+  </a>
+  {% with article.categories.first as c %}{% if c %}<a href="{% url 'articles:category_articles' category_slug=c.slug %}" class="cat">{{ c.name }}</a>{% endif %}{% endwith %}
+  <a href="{% url 'articles:article_detail' slug=article.slug %}"><h3>{{ article.title }}</h3></a>
+  <p>{{ article.description|default:article.content|striptags|truncatewords:22 }}</p>
+  <div class="meta">
+    <span>{{ article.author.get_full_name|default:article.author.username }}</span>
+    <span>·</span>
+    <span>{{ article.created_at|date:"M j, Y" }}</span>
+    <span>·</span>
+    <span>{{ article.reading_time }} min</span>
+  </div>
+</article>

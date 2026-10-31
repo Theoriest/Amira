@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Amira — Independent journalism in the public interest{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Independent · Reader-powered · Fearless</span>
+      <h1 class="display mt-2">The stories others won't tell — and an honest take on the world.</h1>
+      <p class="lead mt-2">I'm Amira. I report on power, accountability and the people caught in between — then I tell you plainly what I think it all means. No proprietor, no agenda but the truth.</p>
+      <div class="hero-actions">
+        <a href="{% url 'articles:article_list' %}" class="btn btn-primary btn-lg">Read the latest</a>
+        <a href="{% url 'tips:submit_tip' %}" class="btn btn-ghost btn-lg">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Share a tip securely
+        </a>
+      </div>
+    </div>
+    <div class="hero-figure">
+      {% if featured.cover_image %}
+        <img class="portrait" src="{{ featured.cover_image.url }}" alt="{{ featured.title }}" />
+      {% else %}
+        <div class="placeholder">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 22V4a2 2 0 0 1 2-2h10l4 4v16"/><path d="M8 7h6M8 11h8M8 15h8M8 19h5"/></svg>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- Featured story -->
+{% if featured %}
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="sec-head"><h2>Featured</h2><a href="{% url 'articles:article_list' %}">All stories →</a></div>
+    <article class="feature">
+      <a href="{% url 'articles:article_detail' slug=featured.slug %}" class="card-media">
+        {% if featured.cover_image %}<img src="{{ featured.cover_image.url }}" alt="{{ featured.title }}">{% else %}<div class="ph"></div>{% endif %}
+      </a>
+      <div>
+        {% with featured.categories.first as c %}{% if c %}<span class="cat">{{ c.name }}</span>{% endif %}{% endwith %}
+        <h2><a href="{% url 'articles:article_detail' slug=featured.slug %}">{{ featured.title }}</a></h2>
+        <p class="lead">{{ featured.description|default:featured.content|striptags|truncatewords:34 }}</p>
+        <div class="meta mt-2 small muted">By {{ featured.author.get_full_name|default:featured.author.username }} · {{ featured.created_at|date:"M j, Y" }} · {{ featured.reading_time }} min read</div>
+        <a href="{% url 'articles:article_detail' slug=featured.slug %}" class="btn btn-ink mt-2">Read the full story</a>
+      </div>
+    </article>
+  </div>
+</section>
+{% endif %}
+
+<!-- Latest grid -->
+{% if latest %}
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="sec-head"><h2>Latest reporting</h2></div>
+    <div class="grid grid-3">
+      {% for article in latest %}
+        {% include "articles/_card.html" with article=article %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Secure tip banner -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="secure-banner">
+      <div>
+        <span class="kicker">Confidential channel</span>
+        <h2 class="mt-1">Know something that deserves daylight?</h2>
+        <p class="mt-1">Tips from readers drive this work. Send what you know through an encrypted, no-account channel. Submit anonymously — your identity is yours to keep.</p>
+        <div class="trust-row">
+          <span class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> No IP or device logging</span>
+          <span class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Anonymous by default</span>
+          <span class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Track your tip anytime</span>
+        </div>
+      </div>
+      <div><a href="{% url 'tips:submit_tip' %}" class="btn btn-primary btn-lg">Submit a secure tip</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Opinion -->
+{% if opinion %}
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="sec-head"><h2>From Amira — Opinion</h2><a href="{% url 'articles:category_articles' category_slug='opinion' %}">More opinion →</a></div>
+    <ul class="headline-list">
+      {% for article in opinion %}
+      <li>
+        <span class="cat">Opinion</span>
+        <a href="{% url 'articles:article_detail' slug=article.slug %}"><h3>{{ article.title }}</h3></a>
+        <p class="muted small">{{ article.description|default:article.content|striptags|truncatewords:24 }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+<!-- Newsletter -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="newsletter">
+      <span class="kicker">Stay close to the story</span>
+      <h2 class="mt-1">The dispatch, straight to your inbox</h2>
+      <p class="muted mt-1">New investigations and columns, roughly once a week. No noise, no selling your data.</p>
+      <form method="post" action="#" onsubmit="return false;">
+        <input type="email" placeholder="you@example.com" aria-label="Email address" required>
+        <button class="btn btn-primary" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

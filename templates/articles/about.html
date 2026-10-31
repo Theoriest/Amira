@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}About — Amira{% endblock %}
+{% block nav_about %}active{% endblock %}
+
+{% block content %}
+<section class="article">
+  <div class="wrap">
+    <div class="article-head">
+      <span class="kicker">About</span>
+      <h1>Journalism that answers to no one but you.</h1>
+      <p class="lead">Amira is an independent platform for investigative reporting and honest commentary — built on a simple belief: people deserve to know, and sources deserve to be safe.</p>
+    </div>
+
+    <div class="article-body">
+      <p>I started Amira because the stories that matter most are often the hardest to tell — the ones about power, money, and the quiet harms done to ordinary people. This is where I report them, and where I write plainly about the forces shaping our world.</p>
+      <p>There's no proprietor leaning on the copy and no advertiser to please. The work is powered by readers: your attention, your support, and — more often than you'd think — your tips.</p>
+
+      <h2 id="ethics">What I stand for</h2>
+      <blockquote>Report fairly. Protect sources absolutely. Correct mistakes openly. Never let a story serve anyone but the public.</blockquote>
+      <p>Every investigation is checked against the facts, and every person named is given a fair chance to respond. When I get something wrong, I say so and fix it — visibly.</p>
+
+      <h2 id="privacy">How your data is handled</h2>
+      <p>Reading here doesn't require an account. If you create one, it's used only to let you comment and follow stories — never sold, never shared. The confidential tips channel goes further: it does not record your IP address or device details, and you can submit completely anonymously.</p>
+
+      <h2>Have something to share?</h2>
+      <p>The most important reporting usually begins with someone who decided the truth was worth the risk. If that's you, there's a safe way to reach me.</p>
+    </div>
+
+    <div class="article-aside">
+      <strong>Source protection, in practice</strong>
+      <p class="muted small mt-1">No IP logging · anonymous submissions · a reference code to track your tip · guidance on Tor, Signal and encrypted mail before you send anything.</p>
+      <a href="{% url 'tips:submit_tip' %}" class="btn btn-primary mt-2">Open the secure channel</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

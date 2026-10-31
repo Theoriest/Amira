@@ -38,6 +38,10 @@ class Article(models.Model):
     slug = models.SlugField(unique=True)
     content = models.TextField(default="")
     description = models.TextField(max_length=500, blank=True, default="", help_text="Short description displayed in article cards")
+    cover_image = models.ImageField(
+        upload_to='articles/covers/%Y/%m/', null=True, blank=True,
+        help_text="Lead image shown on cards and at the top of the story."
+    )
     author = models.ForeignKey(User, on_delete=models.CASCADE, related_name='articles')
     categories = models.ManyToManyField('Category', related_name='articles')
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='draft')
@@ -61,6 +65,16 @@ class Article(models.Model):
     
     def __str__(self):
         return self.title
+
+    @property
+    def reading_time(self):
+        """Estimated minutes to read, based on ~200 words per minute."""
+        import re
+        words = len(re.sub(r"<[^>]+>", " ", self.content or "").split())
+        return max(1, round(words / 200))
+
+    class Meta:
+        ordering = ['-created_at']
 
 class Comment(models.Model):
     article = models.ForeignKey(Article, on_delete=models.CASCADE, related_name='comments')

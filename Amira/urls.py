@@ -19,14 +19,21 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 
+from Articles import views as article_views
+
 urlpatterns = [
+    path('', article_views.home, name='home'),
     path('admin/', admin.site.urls),
     path('tinymce/', include('tinymce.urls')),
     path('user/', include('user.urls', namespace='user')),
     path('articles/', include('Articles.urls', namespace='articles')),
+    path('tips/', include('tips.urls', namespace='tips')),
     path('api/', include('api.urls')),
     path('api-auth/', include('rest_framework.urls')),
 ]
+
+handler404 = 'Articles.views.error_404'
+handler500 = 'Articles.views.error_500'
 
 # Serve media files in development
 if settings.DEBUG:

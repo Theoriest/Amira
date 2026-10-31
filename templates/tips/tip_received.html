@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Tip received — Amira{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="wrap" style="max-width:620px;">
+    <div class="auth-card center">
+      <span class="icon-btn" style="width:56px;height:56px;border-radius:50%;background:var(--accent-soft);border:none;color:var(--accent);margin-inline:auto;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
+      </span>
+      <h1 class="mt-2" style="font-size:1.8rem;">Thank you — it's with me.</h1>
+      <p class="muted mt-1">I read every tip personally. Here's your reference code. <strong>Save it now</strong> — it's shown only once and it's the only way to track your submission.</p>
+
+      <div class="refcode mt-3">{{ reference_code }}</div>
+
+      <p class="muted small mt-2">We don't store any way to recover this for you — that's deliberate, and it's what keeps you anonymous.</p>
+
+      <div class="row center mt-3" style="justify-content:center; gap:.6rem;">
+        <a href="{% url 'tips:check_status' %}" class="btn btn-ink">Track this tip</a>
+        <a href="{% url 'articles:home' %}" class="btn btn-ghost">Back to stories</a>
+      </div>
+    </div>
+    <p class="muted small center mt-2">If you used Tor or a private window, you can safely close it now.</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,78 +1,88 @@
+"""Tests for the Articles reading experience and composer."""
+
+from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
-from django.contrib.auth import get_user_model
+
 from Articles.models import Article, Category, Comment
 
 User = get_user_model()
 
+
 class ArticlesTests(TestCase):
     def setUp(self):
-        # Create a user
-        self.user = User.objects.create_user(
-            username='article_tester',
-            email='article@example.com',
-            password='articlepassword',
-            user_type='soc',
-            first_name='Test',  # Added the required arguments
-            last_name='User'    # Added the required arguments
+        self.journalist = User.objects.create_user(
+            username="article_tester", email="article@example.com",
+            password="articlepassword", user_role="journalist",
+            first_name="Test", last_name="Reporter",
         )
-        
-        # Create category and article
-        self.category = Category.objects.create(name='Security Best Practices')
-        
+        self.reader = User.objects.create_user(
+            username="reader1", email="reader1@example.com",
+            password="readerpassword", user_role="reader",
+        )
+        self.category, _ = Category.objects.get_or_create(
+            slug="investigations", defaults={"name": "Investigations"})
         self.article = Article.objects.create(
-            title='How to Secure Your Workstation',
-            content='Detailed steps to secure your workstation...',
-            author=self.user,
-            status='published'
+            title="How the water money vanished",
+            content="Detailed reporting on the missing funds...",
+            description="A short standfirst.",
+            author=self.journalist, status="published", visibility="public",
         )
         self.article.categories.add(self.category)
 
+    def test_home_page(self):
+        resp = self.client.get(reverse("home"))
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, "How the water money vanished")
+
     def test_article_listing(self):
-        response = self.client.get(reverse('article_list'))
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'How to Secure Your Workstation')
-    
+        resp = self.client.get(reverse("articles:article_list"))
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, "How the water money vanished")
+
     def test_article_detail(self):
-        response = self.client.get(reverse('article_detail', args=[self.article.slug]))
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'How to Secure Your Workstation')
-        self.assertContains(response, 'Detailed steps to secure your workstation')
-    
-    def test_article_category_filter(self):
-        response = self.client.get(reverse('article_by_category', args=[self.category.slug]))
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'How to Secure Your Workstation')
-    
-    def test_create_article(self):
-        self.client.login(username='article_tester', password='articlepassword')
-        response = self.client.post(reverse('create_article'), {
-            'title': 'New Security Article',
-            'content': 'Content of the new security article',
-            'categories': [self.category.id],
-            'status': 'published',
-        })
-        self.assertEqual(response.status_code, 302)  # Redirect after creation
-        self.assertTrue(Article.objects.filter(title='New Security Article').exists())
-    
-    def test_add_comment(self):
-        self.client.login(username='article_tester', password='articlepassword')
-        response = self.client.post(reverse('add_comment', args=[self.article.id]), {
-            'content': 'This is a test comment on the article',
-        })
-        self.assertEqual(response.status_code, 302)  # Redirect after commenting
-        self.assertTrue(Comment.objects.filter(article=self.article, user=self.user).exists())
-    
-    def test_article_search(self):
-        # Create another article for search testing
+        resp = self.client.get(reverse("articles:article_detail", args=[self.article.slug]))
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, "How the water money vanished")
+
+    def test_category_filter(self):
+        resp = self.client.get(reverse("articles:category_articles", args=[self.category.slug]))
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, "How the water money vanished")
+
+    def test_search(self):
         Article.objects.create(
-            title='Encryption Basics',
-            content='Understanding encryption fundamentals...',
-            author=self.user,
-            status='published'
+            title="Encryption and the newsroom", content="On keeping sources safe...",
+            author=self.journalist, status="published", visibility="public",
         )
-        
-        response = self.client.get(reverse('article_search') + '?q=encryption')
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'Encryption Basics')
-        self.assertNotContains(response, 'How to Secure Your Workstation')
+        resp = self.client.get(reverse("articles:article_list") + "?q=encryption")
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, "Encryption and the newsroom")
+        self.assertNotContains(resp, "How the water money vanished")
+
+    def test_journalist_can_publish(self):
+        self.client.login(username="article_tester", password="articlepassword")
+        resp = self.client.post(reverse("articles:write_article"), {
+            "title": "A new investigation", "description": "d",
+            "content": "Body of the new investigation",
+            "categories": [self.category.id], "status": "published", "visibility": "public",
+        })
+        self.assertEqual(resp.status_code, 302)
+        self.assertTrue(Article.objects.filter(title="A new investigation").exists())
+
+    def test_reader_cannot_publish(self):
+        self.client.login(username="reader1", password="readerpassword")
+        resp = self.client.get(reverse("articles:write_article"))
+        self.assertEqual(resp.status_code, 302)  # redirected away
+
+    def test_authenticated_comment(self):
+        self.client.login(username="reader1", password="readerpassword")
+        resp = self.client.post(
+            reverse("articles:article_detail", args=[self.article.slug]),
+            {"content": "A thoughtful comment."},
+        )
+        self.assertEqual(resp.status_code, 302)
+        self.assertTrue(Comment.objects.filter(article=self.article, user=self.reader).exists())
+
+    def test_reading_time_property(self):
+        self.assertGreaterEqual(self.article.reading_time, 1)
